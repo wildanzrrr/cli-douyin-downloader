@@ -1,0 +1,3 @@
+# Text files keep LF line endings on every platform. bin/douyin-dl is a shell
+# script, which CRLF line endings would break.
+* text=auto eol=lf
