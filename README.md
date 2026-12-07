@@ -58,7 +58,7 @@ code's environment. On Debian or Ubuntu, as a user with `sudo`:
 
 ```
 sudo apt update
-sudo apt install -y git python3 python3-venv ffmpeg libatomic1
+sudo apt install -y git ca-certificates python3 python3-venv ffmpeg libatomic1
 git clone https://github.com/wildanzrrr/cli-douyin-downloader.git
 cd cli-douyin-downloader
 python3 -m venv .venv
@@ -68,9 +68,10 @@ sudo .venv/bin/python -m playwright install-deps chromium
 ```
 
 `libatomic1` is there because Playwright brings its own Node, which needs that
-library. A fresh server does not have it, and Playwright cannot install it for
-itself. The two `playwright` lines put the system libraries in place, then the
-browser itself, in `~/.cache/ms-playwright`.
+library: a minimal system lacks it, and Playwright cannot install it for
+itself. `ca-certificates` is there for the clone, which `git` cannot verify over
+HTTPS without it. The two `playwright` lines put the system libraries in place,
+then the browser itself, in `~/.cache/ms-playwright`.
 
 Logged in as root, drop `sudo`, and the last two lines become one:
 `.venv/bin/python -m playwright install --with-deps chromium`. As a user, leave
