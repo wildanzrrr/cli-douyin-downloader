@@ -77,9 +77,15 @@ Logged in as root, drop `sudo`, and the last two lines become one:
 `sudo` off the `install chromium` line: the browser would go to `/root/.cache`,
 where the tool cannot find it.
 
-After that, `./bin/douyin-dl <link>` works as anywhere else. `git pull` brings
-later changes, and the launcher installs any new Python dependency on the next
-run.
+After that, `./bin/douyin-dl <link>` works as anywhere else. These steps were
+run through on Ubuntu 24.04 and Debian 12 on 2026-12-07, and the tool then
+downloaded a video on both.
+
+`--headed` needs a screen, so a verification cannot be finished on a server.
+Use a desktop for links that ask for one.
+
+`git pull` brings later changes, and the launcher installs any new Python
+dependency on the next run.
 
 ## Running it
 
